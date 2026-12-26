@@ -1,0 +1,15 @@
+name: kontur-portal
+
+services:
+  portal:
+    build: .
+    init: true
+    restart: "no"
+    environment:
+      PORT: "8775"
+    ports:
+      # Порт открыт только на loopback хоста: снаружи сети портал не виден.
+      - "127.0.0.1:8775:8775"
+    volumes:
+      # База и почтовый ящик остаются в папке проекта и переживают контейнер.
+      - ./runtime:/app/runtime
